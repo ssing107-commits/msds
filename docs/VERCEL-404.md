@@ -1,6 +1,16 @@
 # Vercel 404 NOT_FOUND 해결
 
-빌드는 성공하는데 `404: NOT_FOUND` (Code: NOT_FOUND)만 보이면, **Next.js 앱이 배포로 연결되지 않은 상태**입니다.
+빌드는 **Ready**인데 사이트가 404이면, **배포는 됐지만 Production 도메인이 그 배포를 가리키지 않는 경우**가 많습니다.
+
+## 실제 확인 예시 (2026-05)
+
+| URL | 결과 |
+|-----|------|
+| `msds-pi.vercel.app` | 전 경로 `NOT_FOUND` (배포 없음) |
+| `msds.vercel.app/` | Express 샘플 코드 텍스트 (MSDS 앱 아님) |
+| `msds.vercel.app/api/health` | `NOT_FOUND` |
+
+→ 대시보드에 Ready가 있어도 **접속 중인 도메인 ≠ 최신 Next.js 배포**일 수 있습니다.
 
 ## 1. 프로젝트 설정 (가장 중요)
 

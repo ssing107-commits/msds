@@ -45,8 +45,17 @@ export default function QRCodeDisplay({
   );
 }
 
+/** MSDS 공개 조회 URL (QR용). 브라우저에서는 현재 사이트 origin 사용 */
 export function getMsdsViewUrl(id: string): string {
-  const base =
-    process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+  const base = resolvePublicBaseUrl();
   return `${base.replace(/\/$/, '')}/msds/view/${id}`;
+}
+
+function resolvePublicBaseUrl(): string {
+  if (typeof window !== 'undefined') {
+    return window.location.origin;
+  }
+  const fromEnv = process.env.NEXT_PUBLIC_BASE_URL?.trim();
+  if (fromEnv) return fromEnv;
+  return 'http://localhost:3000';
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import GHSPictogram from './GHSPictogram';
 import QRCodeDisplay, { getMsdsViewUrl } from '@/components/qr/QRCodeDisplay';
 import { LABEL_DIMENSIONS, type LabelSize } from '@/lib/types';
@@ -126,7 +127,10 @@ export default function GHSLabel({
   );
   const isDanger = data.signalWord === '위험';
   const isWarning = data.signalWord === '경고';
-  const qrUrl = getMsdsViewUrl(data.chemicalId);
+  const [qrUrl, setQrUrl] = useState('');
+  useEffect(() => {
+    setQrUrl(getMsdsViewUrl(data.chemicalId));
+  }, [data.chemicalId]);
   const pictogramPx = mmToPx(typo.pictogramMm);
   const headerQrPx = mmToPx(typo.headerQrMm);
   const supplierLine = data.supplier || data.manufacturer || '-';
@@ -178,7 +182,14 @@ export default function GHSLabel({
             className="shrink-0 leading-none"
             style={size === 'small' ? { marginTop: '-0.8mm' } : undefined}
           >
-            <QRCodeDisplay url={qrUrl} size={headerQrPx} />
+            {qrUrl ? (
+              <QRCodeDisplay url={qrUrl} size={headerQrPx} />
+            ) : (
+              <div
+                className="bg-slate-100 animate-pulse shrink-0"
+                style={{ width: headerQrPx, height: headerQrPx }}
+              />
+            )}
           </div>
           {(isDanger || isWarning) && (
             <SignalBadge
