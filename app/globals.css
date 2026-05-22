@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-slate-800 antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary-700 text-white rounded-lg font-medium hover:bg-primary-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-white text-primary-700 border border-primary-200 rounded-lg font-medium hover:bg-primary-50 transition-colors;
+  }
+  .btn-warning {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-warning-600 text-white rounded-lg font-medium hover:bg-warning-700 transition-colors;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+  }
+  .input-field {
+    @apply w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm;
+  }
+  .label-text {
+    @apply block text-sm font-medium text-slate-700 mb-1;
+  }
+}
+
+@media print {
+  .no-print,
+  aside,
+  nav {
+    display: none !important;
+  }
+  html,
+  body {
+    background: white !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  /* 사이드바·화면 UI가 라벨 뒤로 비치지 않도록 */
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    display: block !important;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+    margin: 0;
+    z-index: 2147483647;
+    background: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .print-area--single {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+  }
+  .print-area--a4 {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+  }
+  .print-a4-sheet {
+    width: 210mm;
+    height: auto;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 0;
+    box-sizing: border-box;
+    page-break-after: avoid;
+    break-after: avoid-page;
+  }
+  .print-a4-sheet--landscape {
+    width: 297mm;
+    height: auto;
+  }
+  .print-a4-sheet__grid {
+    display: grid;
+    gap: 0;
+    page-break-inside: avoid;
+    break-inside: avoid-page;
+  }
+  .ghs-label-unit {
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    overflow: hidden !important;
+  }
+  .ghs-label-unit--expand {
+    overflow: visible !important;
+  }
+  #ghs-label-print {
+    display: none !important;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+}
