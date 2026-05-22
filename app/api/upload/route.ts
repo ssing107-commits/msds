@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { API_MAX_DURATION } from '@/lib/api-route-config';
 import { uploadFile, getMediaType } from '@/lib/server';
 
-export const maxDuration = API_MAX_DURATION;
+export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
 
 const MAX_SIZE = 20 * 1024 * 1024; // 20MB

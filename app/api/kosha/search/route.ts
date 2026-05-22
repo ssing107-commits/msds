@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { API_MAX_DURATION } from '@/lib/api-route-config';
 import { searchChemicals } from '@/lib/ai/kosha-api';
 
-export const maxDuration = Math.min(API_MAX_DURATION, 30);
+export const maxDuration = 30;
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { API_MAX_DURATION } from '@/lib/api-route-config';
 import {
   analyzeMsdsWithClaude,
   extractTextFromPdf,
@@ -8,7 +7,7 @@ import {
   downloadFile,
 } from '@/lib/server';
 
-export const maxDuration = API_MAX_DURATION;
+export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
 
 export async function POST(request: NextRequest) {

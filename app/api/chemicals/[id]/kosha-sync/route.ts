@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { API_MAX_DURATION } from '@/lib/api-route-config';
 import { getChemDetail } from '@/lib/ai/kosha-api';
 import { getChemicalById, updateChemical } from '@/lib/server';
 import { chemicalToDisplay } from '@/lib/types';
 
-export const maxDuration = API_MAX_DURATION;
+export const maxDuration = 60;
 export const dynamic = 'force-dynamic';
 
 type RouteContext = { params: Promise<{ id: string }> };

@@ -37,7 +37,16 @@ npm run dev
 
 ## Vercel 배포
 
-Root Directory: **`msds-manager`**
+GitHub 저장소 루트에 `package.json`이 있으므로 **Root Directory는 비워 두세요** (`.`).  
+`msds-manager`로 설정하면 **404 NOT_FOUND**가 납니다.
+
+| 설정 | 값 |
+|------|-----|
+| Framework Preset | Next.js |
+| Root Directory | *(비움)* |
+| Build Command | `npm run build` |
+| Output Directory | *(비움)* |
+| Install Command | `npm install` |
 
 환경변수 (Vercel 프로젝트 설정):
 
