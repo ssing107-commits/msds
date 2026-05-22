@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: 'MSDS 업로드, AI 분석, GHS 경고표지 생성, QR 연동 조회',
 };
 
+export const dynamic = 'force-dynamic';
+
 export default function RootLayout({
   children,
 }: {
